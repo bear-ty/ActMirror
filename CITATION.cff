@@ -3,6 +3,8 @@ message: "Please cite the ActMirror technical report when using this software."
 type: software
 title: "ActMirror"
 version: "1.1.0"
+repository-code: "https://github.com/bear-ty/ActMirror"
+url: "https://bear-ty.github.io/ActMirror_page/"
 authors:
   - family-names: Xiong
     given-names: Tianyu
@@ -15,6 +17,7 @@ authors:
 license: CC-BY-NC-4.0
 preferred-citation:
   type: report
+  url: "https://bear-ty.github.io/ActMirror_page/files/paper.pdf"
   title: "ActMirror: An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video"
   year: 2026
   institution:

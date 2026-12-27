@@ -11,11 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="#read-an-episode">Quick start</a> ·
-  <a href="START_HERE.md">Your first video</a> ·
-  <a href="docs/setup.md">Installation</a> ·
-  <a href=".agents/skills/ego3r-reconstruct/references/episode.md">Episode API</a> ·
-  <a href="THIRD_PARTY_NOTICES.md">Resources</a> ·
+  <a href="https://bear-ty.github.io/ActMirror_page/"><strong>Project page</strong></a> ·
+  <a href="https://bear-ty.github.io/ActMirror_page/files/paper.pdf">Paper</a> ·
+  <a href="https://bear-ty.github.io/ActMirror_page/#explore">Interactive demo</a> ·
+  <a href="https://bear-ty.github.io/ActMirror_page/media/film.mp4">Film</a> ·
   <a href="#citation">BibTeX</a>
 </p>
 
@@ -24,6 +23,8 @@
 [![An authored teal glove pushes an orange slider between brass guides](examples/slider.jpg)](examples/push/preview.mp4)
 
 *Included synthetic example, frame 18 of 36. The block has moved 40 mm. Its distance to the wrist stays constant during the push and changes on release.* [Watch the two-second clip](examples/push/preview.mp4) · [Open the editable scene](examples/push/scene.blend)
+
+[Quick start](#read-an-episode) · [Your first video](START_HERE.md) · [Installation](docs/setup.md) · [Episode API](.agents/skills/ego3r-reconstruct/references/episode.md) · [Resources](THIRD_PARTY_NOTICES.md)
 
 ## Read an Episode
 
@@ -94,6 +95,11 @@ ActMirror's original code, documentation and synthetic example are available und
   title  = {{ActMirror}: An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video},
   author = {Tianyu Xiong and Yi Lu and Qiu Shen and Xun Cao},
   year   = {2026},
+  url    = {https://bear-ty.github.io/ActMirror_page/},
   note   = {Technical report, Nanjing University}
 }
 ```
+
+## Contact
+
+For research questions, contact Tianyu Xiong at [tianyuxiong@smail.nju.edu.cn](mailto:tianyuxiong@smail.nju.edu.cn). For bugs and setup questions, please [open an issue](https://github.com/bear-ty/ActMirror/issues).
