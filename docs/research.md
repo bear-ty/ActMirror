@@ -2,7 +2,7 @@
 
 ActMirror is a single open-ended system. The agent is free to write modelling and optimization code, choose or discard observations and revise any part of a solution. The common deliverable is a reusable Episode.
 
-| Evidence | What was varied | How it informs this candidate |
+| Evidence | What was varied | What this means for ActMirror |
 |---|---|---|
 | Original ten-clip HOT3D study | Full harness with visual and geometry review, including the first complete scene and final solution. | Establishes the original research configuration. The reader and file conventions remain compatible. |
 | Four paired resource comparisons | Shared programming environment, hand expert access, Blender, delivery interface and basic checks. The comparison removes extra domain guidance and specialized tools. | Keep useful tools discoverable. This comparison cannot isolate one tool or measure the effect of adding an agent. |
@@ -11,5 +11,5 @@ ActMirror is a single open-ended system. The agent is free to write modelling an
 
 All compared reconstructions were independent single executions. The original registered results keep their original identity. The follow-up suggests that credible hand observations can help constrain the scene, while object evidence can help correct a poor hand estimate. It cannot guarantee a gain for a new clip or separate the effect of individual phrases from variation across executions.
 
-The release Skill expresses that principle in English. Extra advice about cropped wrists, contact coverage and the severity of small intersections is engineering guidance derived from review. The released command defaults to FAH-L. Research runs selected the same variant explicitly when using it. Plain observations and parameter-mode fits have different fingertip handling. This package is designed to run new tasks. Exact frozen prompts, private execution records and study inputs remain outside it.
+The reconstruction Skill expresses that principle in English. Extra advice about cropped wrists, contact coverage and the severity of small intersections is engineering guidance derived from review. The command defaults to FAH-L. Research runs selected the same variant explicitly when using it. Plain observations and parameter-mode fits have different fingertip handling. This package is designed to run new tasks. Exact frozen prompts, private execution records and study inputs remain outside it.
 

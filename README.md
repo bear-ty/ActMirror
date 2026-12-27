@@ -85,4 +85,4 @@ Monocular scale and occluded motion are often ambiguous. A smooth image track ca
 
 For the research configuration, start with FAH-L and preserve reliable hand observations. See [setup](docs/setup.md) for model selection and [research correspondence](docs/research.md) for how the packaged instructions relate to the experiments.
 
-**Internal release candidate.** Project license and publication approval are pending. No third-party models, training data or benchmark footage are included. See [setup and tests](docs/setup.md) and [upstream resources](docs/third-party.md) before configuring optional tools.
+**Resources and licensing.** This repository excludes third-party models, training data and benchmark footage. See [installation and tests](docs/setup.md) and [licensing and third-party resources](docs/third-party.md) before configuring optional tools.

@@ -1,6 +1,6 @@
 # Dependencies and distribution boundaries
 
-This is a candidate for internal evaluation. The authors have yet to choose the project license and approve distribution. Upstream terms apply independently to software, model definitions, weights, datasets and generated assets. Links below identify sources to review. They convey no permission to redistribute.
+The authors have yet to choose the project license and approve public distribution. Upstream terms apply independently to software, model definitions, weights, datasets and generated assets. Links below identify sources to review. They convey no permission to redistribute.
 
 | Component | Where to check | Used for |
 |---|---|---|
