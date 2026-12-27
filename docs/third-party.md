@@ -1,6 +1,6 @@
 # Dependencies and distribution boundaries
 
-The authors have yet to choose the project license and approve public distribution. Upstream terms apply independently to software, model definitions, weights, datasets and generated assets. Links below identify sources to review. They convey no permission to redistribute.
+The [ActMirror license](../LICENSE) covers our own materials. See [third-party notices](../THIRD_PARTY_NOTICES.md) for credits and the terms accompanying FAH. Upstream terms apply independently to software, model definitions, weights, datasets and generated assets. Links below identify sources to review. They convey no permission to redistribute.
 
 | Component | Where to check | Used for |
 |---|---|---|
@@ -13,7 +13,6 @@ The authors have yet to choose the project license and approve public distributi
 | WiLoR and WiLoR-mini | [WiLoR](https://github.com/rolpotamias/WiLoR), [adapter dependency](https://github.com/warmshao/WiLoR-mini), [weights](https://huggingface.co/warmshao/WiLoR-mini) | Optional hand estimates. |
 | SAM 2 | [Source](https://github.com/facebookresearch/sam2), [example converted model](https://huggingface.co/facebook/sam2.1-hiera-small) | Optional box-prompted video segmentation. |
 
-The archive includes ActMirror source, instructions, tests and an authored synthetic example. The example uses procedural geometry and materials, a stylised glove and scripted motion. It contains no captured footage, human model files or externally sourced textures. The preview is also the reference media for this example. No benchmark results or pretrained assets are required to use it.
+The repository includes ActMirror source, instructions, tests and an authored synthetic example. The example uses procedural geometry and materials, a stylised glove and scripted motion. It contains no captured footage, human model files or externally sourced textures. The preview is also the reference media for this example. No benchmark results or pretrained assets are required to use it.
 
 Before sharing a reconstruction, review consent and rights for its source, likenesses, model-derived outputs, textures, media and evidence. Inspect embedded paths, metadata and any third-party notices. Keep provider-specific access tokens and private logs out of deliveries.
-

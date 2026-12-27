@@ -56,7 +56,7 @@ python -m pip install -e "$FAH_SRC"
 python -m pip install -e . av
 ```
 
-For a reproducible experiment record the upstream revision, resource hashes and environment. Use the upstream [FAH instructions](https://github.com/noahcao/FAH) with the [weight repository](https://huggingface.co/noahcao/FAH). The following commands assume the official `hf` CLI is installed. Obtain MANO v1.2 from [the model provider](https://mano.is.tue.mpg.de/) under your own authorization. Replace the source model directory in the last command with the folder containing both original pickle files. Only convert trusted files.
+For a reproducible experiment record the upstream revision, resource hashes and environment. Use the upstream [FAH instructions](https://github.com/noahcao/FAH) with the [weight repository](https://huggingface.co/noahcao/FAH). Use the official `hf` CLI. First read the [FAH weights license](../licenses/FAH-WEIGHTS-LICENSE.txt), request access to [SAM 3D Body](https://huggingface.co/facebook/sam-3d-body-dinov3) and accept its terms in your own account. Run `hf auth login` locally if required. The two support files below are sufficient for this adapter. A full SAM network checkpoint is unnecessary. Obtain MANO v1.2 from [the model provider](https://mano.is.tue.mpg.de/) after accepting the [MANO license](https://mano.is.tue.mpg.de/license.html). Keep model files, converted copies and access credentials outside this checkout. Replace the source model directory in the last command with the folder containing both original pickle files. Only convert trusted files.
 
 ```sh
 hf download noahcao/FAH --include "fah/*" "shared/*" --local-dir "$EGO_FAH"
@@ -96,4 +96,3 @@ With known pinhole intrinsics, add `--intrinsics FX FY CX CY` in pixels at the d
 ## Start work
 
 Use [the starter prompt](../START_HERE.md). Decide which sources and tools are permitted before launching the agent. Keep output outside the input directory. The recorder and review controls are documented in the [workspace guide](../.agents/skills/ego3r-reconstruct/references/workspace.md). There is no hosted API key or bundled agent runtime.
-

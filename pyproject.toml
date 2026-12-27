@@ -7,6 +7,7 @@ name = "actmirror"
 version = "1.1.0"
 description = "An open-ended agent harness for reconstructing manipulation scenes from monocular video"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26,<3"]
 
@@ -18,4 +19,3 @@ actmirror = "ego3r.studio.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["ego3r", "ego3r.*"]
-
