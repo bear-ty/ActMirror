@@ -1,0 +1,42 @@
+{
+  "title": "Push the slider to the stop",
+  "description": "An authored right glove moves a slider along a guide and withdraws.",
+  "phases": [
+    {
+      "start": 1,
+      "end": 8,
+      "description": "Approach"
+    },
+    {
+      "start": 9,
+      "end": 27,
+      "description": "Push"
+    },
+    {
+      "start": 28,
+      "end": 36,
+      "description": "Withdraw"
+    }
+  ],
+  "interactions": [
+    {
+      "start": 9,
+      "end": 27,
+      "hand": "R",
+      "object_ids": [
+        "slider",
+        "rail"
+      ],
+      "description": "The fingertip moves the slider 80 mm along the rail."
+    }
+  ],
+  "schema": "ego3r.episode/1",
+  "goal": {
+    "verdict": "unscored"
+  },
+  "scene_sha256": "a1646b4e5de571da0130e84dec501eb78eccae77f7651286ed8e6c97d8e7be51",
+  "source": {
+    "scene.blend": "79520a9397dfe9537fb5ee7ec813d90c71bd041b56addf341ef229d43aa92ad3",
+    "motion.npz": "cfb85bfcfb5517b4a4d6f23f9d913a8d871d1d2ca663ceb2624cd5377655f844"
+  }
+}

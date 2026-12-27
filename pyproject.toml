@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actmirror"
+version = "1.1.0rc2"
+description = "An open-ended agent harness for reconstructing manipulation scenes from monocular video"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+vision = ["scipy>=1.11", "opencv-python>=4.9", "av>=13"]
+
+[project.scripts]
+actmirror = "ego3r.studio.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["ego3r", "ego3r.*"]
+

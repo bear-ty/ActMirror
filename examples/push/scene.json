@@ -1,0 +1,83 @@
+{
+  "schema": "ego3r.episode/1",
+  "source": {
+    "file": "preview.mp4",
+    "sha256": "ade6595ad4084b2024d47631a38e10c655e3fc3592f37c4d24326de99b92ea01"
+  },
+  "length_unit": "m",
+  "coordinates": "World Z up, Y along rail. Wrist origin at cuff, local Y distal and Z palm-facing.",
+  "scale": "Authored dimensions in metres",
+  "representation": "BLENDER",
+  "clock": {
+    "first_frame": 1,
+    "frames": 36,
+    "fps": 18.0,
+    "time": "t_ns"
+  },
+  "camera": {
+    "model": "opencv_c2w",
+    "root": "Camera",
+    "intrinsics": "K",
+    "extrinsics": "C"
+  },
+  "human": {
+    "type": "BLENDER",
+    "order": [
+      "R",
+      "L"
+    ],
+    "meshes": [
+      "Hand.R",
+      "Hand.L"
+    ],
+    "animation": "scene.blend",
+    "skin_vertices": 1553
+  },
+  "objects": [
+    {
+      "static": false,
+      "pose_space": "world",
+      "root": "Slider",
+      "id": "slider",
+      "pose": {
+        "rotation": "slide_R",
+        "translation": "slide_T",
+        "valid": null
+      }
+    },
+    {
+      "static": true,
+      "pose_space": "world",
+      "root": "Rail",
+      "id": "rail",
+      "pose": {
+        "rotation": "rail_R",
+        "translation": "rail_T",
+        "valid": null
+      }
+    },
+    {
+      "static": true,
+      "pose_space": "world",
+      "root": "Table",
+      "id": "table",
+      "pose": {
+        "rotation": "table_R",
+        "translation": "table_T",
+        "valid": null
+      }
+    }
+  ],
+  "contacts": [
+    {
+      "prefix": "pad",
+      "active": "touch",
+      "hand": "R",
+      "object_id": "slider",
+      "regions": [
+        "index"
+      ],
+      "interpretation": "Authored tip location on the slider. No force measurement."
+    }
+  ]
+}

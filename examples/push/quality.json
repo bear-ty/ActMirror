@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "limitations": [
+    "Illustrative rigid glove. No MANO, video fit or dynamics.",
+    "The generated preview is the source reference. No external footage.",
+    "Exact tip contact may trigger triangle overlap reports at floating-point precision."
+  ],
+  "schema": "ego3r.episode/1",
+  "hashes": {
+    "motion.npz": "cfb85bfcfb5517b4a4d6f23f9d913a8d871d1d2ca663ceb2624cd5377655f844",
+    "preview.mp4": "ade6595ad4084b2024d47631a38e10c655e3fc3592f37c4d24326de99b92ea01",
+    "scene.blend": "79520a9397dfe9537fb5ee7ec813d90c71bd041b56addf341ef229d43aa92ad3",
+    "scene.json": "a1646b4e5de571da0130e84dec501eb78eccae77f7651286ed8e6c97d8e7be51",
+    "task.json": "417f7b15b75218209056acec16cc3598eb443f1b4be18ed722be9d85442096c6"
+  },
+  "status": "development_candidate",
+  "reviewed": false
+}
