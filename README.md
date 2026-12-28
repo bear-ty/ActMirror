@@ -18,7 +18,7 @@
   <a href="#citation">BibTeX</a>
 </p>
 
-**Turn a single video into a scene you can edit and motion you can query.** ActMirror gives a multimodal coding agent the tools to reconstruct hands, objects, cameras and their surroundings on a shared timeline. The agent can write its own solver, render a different view and revise the reconstruction when a grasp looks wrong.
+**Turn a single video into a scene you can edit and motion you can query.** ActMirror gives a multimodal coding agent the tools to reconstruct hands, objects, cameras and their surroundings on a shared timeline. The agent chooses which motions to fit together, writes and tests its own solver, and can revise the geometry when a new view reveals an error. Even when a tool and its load move together, you can edit them separately and query either path without running the solver.
 
 [![An authored teal glove pushes an orange slider between brass guides](examples/slider.jpg)](examples/push/preview.mp4)
 
@@ -56,7 +56,7 @@ if wrist["valid"][i]:
 2. For the paper configuration, obtain [FAH-L](https://huggingface.co/noahcao/FAH), [SAM 3D Body support files](https://huggingface.co/facebook/sam-3d-body-dinov3) and [MANO](https://mano.is.tue.mpg.de/) under your own access. Follow the [hand expert setup](docs/setup.md#hand-expert). We distribute no pretrained weights or MANO files.
 3. Open a fresh multimodal coding session in the repository. Paste the [starter prompt](START_HERE.md) with a video path and a new output directory. The agent uses the [Skill](.agents/skills/ego3r-reconstruct/SKILL.md) to inspect the recording, build and test the scene, and revise its code.
 
-The agent can use an egocentric or external view. Reliable hand observations anchor the initial geometry. When a wrist is occluded, the object can help recover its position. Supply calibration or a known dimension if you have one.
+Use an egocentric or external view. Supply calibration or a known dimension if available. By default the agent preserves credible hand poses as it fits the scene. It can use the shape of a grasped object to correct an uncertain wrist depth. See [how this was evaluated](docs/research.md).
 
 ## What you receive
 
