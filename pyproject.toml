@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "actmirror"
 version = "1.1.0"
-description = "An open-ended agent harness for reconstructing manipulation scenes from monocular video"
+description = "Agentic Real2Sim Reconstruction from Monocular Manipulation Videos"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.11"

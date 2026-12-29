@@ -1,6 +1,6 @@
 <h1 align="center">ActMirror</h1>
 
-<p align="center"><strong>An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video</strong></p>
+<p align="center"><strong>Agentic Real2Sim Reconstruction from Monocular Manipulation Videos</strong></p>
 
 <p align="center">
   <a href="https://bear-ty.github.io/bear_ty/">Tianyu Xiong</a> &nbsp;·&nbsp;
@@ -92,7 +92,7 @@ ActMirror's original code, documentation and synthetic example are available und
 
 ```bibtex
 @misc{xiong2026actmirror,
-  title  = {{ActMirror}: An Open-Ended Agent Harness for Reconstructing Manipulation Scenes and Actions from Monocular Video},
+  title  = {{ActMirror}: Agentic Real2Sim Reconstruction from Monocular Manipulation Videos},
   author = {Tianyu Xiong and Yi Lu and Qiu Shen and Xun Cao},
   year   = {2026},
   url    = {https://bear-ty.github.io/ActMirror_page/},
