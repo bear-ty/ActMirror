@@ -11,6 +11,8 @@
 
 ## Recordings and annotations
 
+The [README overview](docs/overview.png) reproduces Figure 1 of the ActMirror paper. It pairs cropped frames from HOT3D, H2O and ARCTIC with our reconstructions and a simulated Panda demonstration.
+
 - [HOT3D](https://facebookresearch.github.io/hot3d/), Banerjee et al., CVPR 2025. Provided by Meta Platforms Technologies, LLC. See the [dataset agreement](https://huggingface.co/datasets/bop-benchmark/hot3d/blob/main/hot3d_dataset_license_agreement.pdf) dated May 29, 2024. Rectified frames, crops, resized excerpts, overlays and comparisons use sequence data. HOT3D frames and adaptations of that material retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Hand annotations used in evaluation have separate [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) terms. The official object models have a modified BY-SA grant that prohibits sale and incorporation into products for sale. Consult the agreement. We do not distribute the official object models or annotation files.
 - [H2O](https://taeinkwon.com/projects/h2o/), Kwon et al., ICCV 2021. The capsule examples pair selected frames with estimated and alternate views. H2O remains subject to its own terms.
 - [ARCTIC](https://arctic.is.tue.mpg.de/), Fan et al., CVPR 2023. The press example in the paper uses an input crop and a reconstructed lid trajectory. See the [dataset license](https://arctic.is.tue.mpg.de/license.html).

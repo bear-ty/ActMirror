@@ -18,17 +18,15 @@
   <a href="#citation">BibTeX</a>
 </p>
 
-**Turn a single video into a scene you can edit and motion you can query.** ActMirror gives a multimodal coding agent the tools to reconstruct hands, objects, cameras and their surroundings on a shared timeline. The agent chooses which motions to fit together, writes and tests its own solver, and can revise the geometry when a new view reveals an error. Even when a tool and its load move together, you can edit them separately and query either path without running the solver.
+![ActMirror reconstructs a hand carrying a can on a spatula from monocular video. A simulated Panda uses the recovered motion.](docs/overview.png)
 
-[![An authored teal glove pushes an orange slider between brass guides](examples/slider.jpg)](examples/push/preview.mp4)
-
-*Included synthetic example, frame 18 of 36. The block has moved 40 mm. Its distance to the wrist stays constant during the push and changes on release.* [Watch the two-second clip](examples/push/preview.mp4) · [Open the editable scene](examples/push/scene.blend)
+**Turn a single video into a scene you can edit and motion you can query.** ActMirror gives a multimodal coding agent the tools to reconstruct hands, objects, cameras and their surroundings on a shared timeline. The agent chooses which motions to fit together, writes and tests its own solver, and revises the geometry after visual checks. In the example above, the spatula and can move together but remain independently editable.
 
 [Quick start](#read-an-episode) · [Your first video](START_HERE.md) · [Installation](docs/setup.md) · [Episode API](.agents/skills/ego3r-reconstruct/references/episode.md) · [Resources](THIRD_PARTY_NOTICES.md)
 
 ## Read an Episode
 
-In a fresh checkout, use Python 3.11 or 3.12. The synthetic example needs only NumPy and ActMirror. It runs on CPU without Blender, weights or an agent.
+In a fresh checkout, use Python 3.11 or 3.12. The included [synthetic scene](examples/push/scene.blend) shows a glove pushing a slider. Reading its motion takes only NumPy and ActMirror. It runs on CPU without Blender, weights or an agent.
 
 ```sh
 python -m venv .venv
@@ -37,7 +35,7 @@ python -m pip install -e .
 python examples/read_push.py
 ```
 
-In PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. Expect three phases, 80 mm of travel and 19 authored contact samples. The [example generator](examples/make_push.py) uses a stylized glove. The example has no attached reconstruction review.
+In PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. Expect three phases, 80 mm of travel and 19 authored contact samples. See the [example generator](examples/make_push.py) for how the scene and trajectory are built.
 
 ```python
 from ego3r.studio.delivery import load
