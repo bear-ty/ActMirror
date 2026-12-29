@@ -20,9 +20,11 @@
 
 ![ActMirror reconstructs a hand carrying a can on a spatula from monocular video. A simulated Panda uses the recovered motion.](docs/overview.png)
 
-**Turn a single video into a scene you can edit and motion you can query.** ActMirror gives a multimodal coding agent the tools to reconstruct hands, objects, cameras and their surroundings on a shared timeline. The agent chooses which motions to fit together, writes and tests its own solver, and revises the geometry after visual checks. In the example above, the spatula and can move together but remain independently editable.
+**Turn one video into a workspace you can edit and motion a robot can reuse.** ActMirror pairs a hand estimator with a multimodal coding agent. For each video, the agent decides what to model, writes a solver and checks the fit from new viewpoints. It can revise the geometry, the solver or the checks themselves.
 
-In [robot simulations](https://bear-ty.github.io/ActMirror_page/#robots), we use the recovered paths to coordinate two arms and train robots to carry the can. For the [tumbler lift](https://bear-ty.github.io/ActMirror_page/#tumbler-lift), we train a Panda arm using the shape of a pen holder from one video and the lifting motion of the same vessel from another.
+The spatula and can above move together, which helps the agent track them through a change of grip. ActMirror saves them as separate objects with their own trajectories. In simulation, the robot controls the spatula and the can is free to slide or fall.
+
+We use recovered object paths to [coordinate two arms and train policies across layouts](https://bear-ty.github.io/ActMirror_page/#robots). In one video a person lifts a tumbler by the rim. In another, the tumbler serves as a pen holder. We combine the lift trajectory from the first with the shape from the second to [train a Panda arm to lift it by the sides](https://bear-ty.github.io/ActMirror_page/#tumbler-lift).
 
 [Quick start](#read-an-episode) · [Your first video](START_HERE.md) · [Installation](docs/setup.md) · [Episode API](.agents/skills/ego3r-reconstruct/references/episode.md) · [Resources](THIRD_PARTY_NOTICES.md)
 
@@ -67,14 +69,14 @@ python -m ego3r.studio inspect examples/push --frame 18
 python -m ego3r.studio inspect examples/push --blend  # requires Blender
 ```
 
-Scale and hidden motion can be ambiguous. Inspect contact and review notes before reuse. Robot execution requires a downstream controller and physical validation. See the [research settings](docs/research.md).
+For simulation, check the scene scale and contacts, then choose a grasp for your robot. Configure collision shapes, physical parameters and a controller, and test the motion in your simulator. See the [MuJoCo examples and evaluation](docs/research.md).
 
 ## 🧭 Progress
 
 - [x] Agent workspace, reconstruction Skill and optional hand experts
 - [x] Editable scenes, synchronized hand and object motion, and review tools
 - [x] Episode reader, synthetic example and automated tests
-- [x] Demonstrations of motion reuse in MuJoCo
+- [x] MuJoCo demonstrations of dual-arm coordination, policy learning and cross-video reuse
 - [ ] Extend reconstruction to full-body human motion
 - [ ] Let the agent retarget motion directly to robot embodiments
 
