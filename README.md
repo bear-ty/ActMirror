@@ -22,6 +22,8 @@
 
 **Turn a single video into a scene you can edit and motion you can query.** ActMirror gives a multimodal coding agent the tools to reconstruct hands, objects, cameras and their surroundings on a shared timeline. The agent chooses which motions to fit together, writes and tests its own solver, and revises the geometry after visual checks. In the example above, the spatula and can move together but remain independently editable.
 
+In [robot simulations](https://bear-ty.github.io/ActMirror_page/#robots), we use the recovered paths to coordinate two arms and train robots to carry the can. For the [tumbler lift](https://bear-ty.github.io/ActMirror_page/#tumbler-lift), we train a Panda arm using the shape of a pen holder from one video and the lifting motion of the same vessel from another.
+
 [Quick start](#read-an-episode) · [Your first video](START_HERE.md) · [Installation](docs/setup.md) · [Episode API](.agents/skills/ego3r-reconstruct/references/episode.md) · [Resources](THIRD_PARTY_NOTICES.md)
 
 ## Read an Episode
