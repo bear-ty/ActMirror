@@ -10,6 +10,24 @@ Use a full checkout for agent work. Keep `.agents`, examples and documentation n
 | Use the preferred hand expert | FAH, compatible PyTorch and torchvision, smplx, licensed MANO files, FAH weights and two SAM 3D Body support files. |
 | Run an agent-led task | A separate multimodal agent session with image access, permission to write and execute trusted code, source video and writable job storage. Choose only the dependencies required for your task. |
 
+## Installer
+
+The [one-command setup](../README.md#reconstruction-setup) targets Linux x86-64 on Python 3.11 or 3.12. Start in the root of a full checkout. Install Git, a Python build with `venv` and Blender separately. The reference Blender build is 2.91.0. On a minimal Linux host, the standard OpenCV wheel may also need the system GL and GLib libraries. The multimodal coding agent runs separately.
+
+```sh
+python tools/setup_reconstruction.py --assets "/path/to/assets" --blender "/path/to/blender"
+. .venv-actmirror/activate-actmirror.sh
+python -m ego3r.studio doctor
+```
+
+In PowerShell use `. .\.venv-actmirror\activate-actmirror.ps1` for activation. The activation file contains only local paths. Keep it private and start the agent from this shell. Give a separate agent the activation command if it cannot inherit the shell.
+
+- The installer uses the [reference constraints](../constraints.txt) for core packages, [PyTorch 2.10 and torchvision 0.25](https://pytorch.org/get-started/previous-versions/) and a [specific FAH revision](https://github.com/noahcao/FAH/tree/4c0902aab99edc3d2d20f0faa95b255783dd3913). For a trusted local checkout add `--fah-source /path/to/FAH`. This option uses that checkout's version.
+- The default wheel backend is `cu128`. For a different compatible driver choose `--torch cu126` or `--torch cu130`. `--torch cpu` installs CPU wheels for inspection. The hand adapter defaults to CUDA. Use `--venv PATH` for a new profile or to put large wheels on a data drive.
+- For just the video, geometric fitting and reader tools use `python tools/setup_reconstruction.py --vision-only --venv .venv-vision`. This skips Blender, FAH and PyTorch.
+- Repeating the same command reuses only an environment created by this installer. It validates imports, package consistency, H.264 encoding and the reader. Full setup also checks the selected CUDA device, Blender replay and the required asset files unless deferred. Run `python -m unittest discover -s ego3r/studio -t .` after activation for the test suite.
+- Keep model files outside the repository. A file check cannot establish model compatibility. Run the example hand inference below on a short authorized clip to test your own weights.
+
 ## Reader
 
 ```sh
@@ -43,40 +61,37 @@ The vision extra installs `opencv-python`. If using a headless environment, inst
 
 **FAH-L is selected as `--model fah`.** The adapter uses that name by default. `--model fah-s` is the optional smaller network. Add `--parameters` explicitly when you want replayable MANO initialization. The default observation path alone cannot supply those fitted parameters.
 
-The following is an optional POSIX example. Use absolute paths outside the repository. Keep credentials and weights private. Check the [third-party terms](third-party.md) first. Use the [PyTorch selector](https://pytorch.org/get-started/locally/) to install a compatible torch and torchvision pair for your platform. A CUDA-capable GPU is recommended for FAH-L. The adapter defaults to `cuda`. No particular GPU memory minimum has been certified.
+### Private assets
 
-```sh
-export ASSETS="/absolute/private/asset-directory"
-export FAH_SRC="/absolute/path/to/FAH"
-export EGO_FAH="$ASSETS/fah-weights"
-export EGO_SAM3D="$ASSETS/sam3d"
-export EGO_MANO="$ASSETS/mano"
-git clone https://github.com/noahcao/FAH.git "$FAH_SRC"
-python -m pip install -e "$FAH_SRC"
-python -m pip install -e . av
+Use your own accounts and check the [terms](third-party.md) first. Review the [FAH weights license](../licenses/FAH-WEIGHTS-LICENSE.txt), request [SAM 3D Body access](https://huggingface.co/facebook/sam-3d-body-dinov3) and obtain [MANO v1.2](https://mano.is.tue.mpg.de/) under its [license](https://mano.is.tue.mpg.de/license.html). Store the models and credentials outside the repository. The installer never downloads weights or accepts agreements.
+
+If you already have the FAH weights and SAM files, you can pass `--mano-models "/path/to/mano_v1_2/models"` during installation to convert the two official MANO v1.2 files. Keep the source folder separate. The installer runs the upstream converter in the new environment and refuses to overwrite an existing `mano/` directory. Omit this flag on later runs. Only use official files you trust. Unpickling arbitrary downloads can run code.
+
+Already have converted files? Point `--assets` at the directory with this layout.
+
+```text
+assets/
+  fah-weights/
+    fah/        config.json  model.pt  contact.pt  contact_video.pt
+    shared/     detector.pt  mesh_fitter.pt  video_refiner.pt
+  sam3d/
+    model_config.yaml
+    assets/mhr_model.pt
+  mano/
+    MANO_LEFT.pkl  MANO_RIGHT.pkl
 ```
 
-For a reproducible experiment record the upstream revision, resource hashes and environment. Use the upstream [FAH instructions](https://github.com/noahcao/FAH) with the [weight repository](https://huggingface.co/noahcao/FAH). Use the official `hf` CLI. First read the [FAH weights license](../licenses/FAH-WEIGHTS-LICENSE.txt), request access to [SAM 3D Body](https://huggingface.co/facebook/sam-3d-body-dinov3) and accept its terms in your own account. Run `hf auth login` locally if required. The two support files below are sufficient for this adapter. A full SAM network checkpoint is unnecessary. Obtain MANO v1.2 from [the model provider](https://mano.is.tue.mpg.de/) after accepting the [MANO license](https://mano.is.tue.mpg.de/license.html). Keep model files, converted copies and access credentials outside this checkout. Replace the source model directory in the last command with the folder containing both original pickle files. Only convert trusted files.
+For first-time setup, run the [installer](#installer) with `--defer-assets` and activate the new environment. The activation script sets `EGO_FAH`, `EGO_SAM3D`, `EGO_MANO` and `EGO_BLENDER`. In that shell, download the files from the [FAH weight repository](https://huggingface.co/noahcao/FAH) and use the [upstream FAH tools](https://github.com/noahcao/FAH) for SAM and MANO. The commands below use POSIX shell syntax. Use a fresh destination for the conversion. Only load pickle files from the trusted MANO provider.
 
 ```sh
+hf auth login
 hf download noahcao/FAH --include "fah/*" "shared/*" --local-dir "$EGO_FAH"
 python -c "import fah,os; fah.download_sam3d(os.environ['EGO_SAM3D'])"
-python "$FAH_SRC/bench/convert_mano.py" "/path/to/mano_v1_2/models" "$EGO_MANO"
+python -m bench.convert_mano "/path/to/mano_v1_2/models" "$EGO_MANO"
 python -m ego3r.studio doctor
 ```
 
-Use the DINOv3-compatible SAM 3D Body configuration expected by FAH. The upstream helper obtains the configuration and MHR asset. An already configured installation can simply set the three variables. The expected files for this adapter are
-
-```text
-EGO_FAH/
-  fah/        config.json  model.pt  contact.pt  contact_video.pt
-  shared/     detector.pt  mesh_fitter.pt  video_refiner.pt
-EGO_SAM3D/
-  model_config.yaml
-  assets/mhr_model.pt
-EGO_MANO/
-  MANO_LEFT.pkl  MANO_RIGHT.pkl
-```
+Check `fah_large_files` and `structural_replay`. The lists for `EGO_FAH`, `EGO_SAM3D` and `EGO_MANO` should be empty. Missing WiLoR files are expected when using FAH-L. If FAH reports missing `chumpy`, check that `EGO_MANO` points to the converted files. Repeat the installer without `--defer-assets` to run the file check. If using an existing environment, set the four paths manually and install the FAH checkout and ActMirror in that environment.
 
 If you need the small model, also obtain `fah-s/*`. Use `python -m ego3r.studio.fah_video --help` to inspect the adapter without running inference. For an actual authorized video, choose a new output filename.
 

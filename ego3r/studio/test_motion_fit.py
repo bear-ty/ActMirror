@@ -10,7 +10,7 @@ class SweepTests(unittest.TestCase):
         from .swept import samples, local_samples, keep_above
         from scipy.spatial.transform import Rotation
         # Endpoints are on a plane. The intermediate support is lower.
-        r=Rotation.from_euler('y',[-55,55],degrees=True).as_matrix()
+        r=Rotation.from_euler('y',[[-55],[55]],degrees=True).as_matrix()
         v=np.array([[0.,0.,-2.]])
         t=np.zeros((2,3));t[:,2]=2*np.cos(np.deg2rad(55))
         dz=keep_above(r,t,v)
@@ -22,7 +22,7 @@ class SweepTests(unittest.TestCase):
     def test_wrap_and_subsets(self):
         from .swept import samples, local_samples
         from scipy.spatial.transform import Rotation
-        r=Rotation.from_euler('z',[0,178,-178],degrees=True).as_matrix()
+        r=Rotation.from_euler('z',[[0],[178],[-178]],degrees=True).as_matrix()
         p=samples(r,[0,.5,1],[1])
         a=local_samples(np.array([[[0.,0,0]],[[0.,2,0]],[[4.,2,0]]]),np.zeros((3,3)),p)
         np.testing.assert_allclose(a[1,0],[-2,-2,0],atol=1e-7)

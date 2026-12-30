@@ -5,17 +5,16 @@
 <p align="center">
   <a href="https://bear-ty.github.io/bear_ty/">Tianyu Xiong</a> &nbsp;·&nbsp;
   <a href="https://yeelou.github.io/">Yi Lu</a> &nbsp;·&nbsp;
-  <a href="https://shenqiu.njucite.cn/">Qiu Shen</a> &nbsp;·&nbsp;
+  <a href="https://shenqiu.njucite.cn/">Qiu Shen<sup>*</sup></a> &nbsp;·&nbsp;
   <a href="https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html">Xun Cao</a>
   <br>School of Electronic Science and Engineering, Nanjing University
+  <br><sup>*</sup>Corresponding author
 </p>
 
 <p align="center">
   <a href="https://bear-ty.github.io/ActMirror_page/"><strong>Project page</strong></a> ·
-  <a href="https://bear-ty.github.io/ActMirror_page/files/paper.pdf">Paper</a> ·
   <a href="https://bear-ty.github.io/ActMirror_page/#explore">Interactive demo</a> ·
-  <a href="https://bear-ty.github.io/ActMirror_page/media/film.mp4">Film</a> ·
-  <a href="#citation">BibTeX</a>
+  <a href="https://bear-ty.github.io/ActMirror_page/media/film.mp4">Film</a>
 </p>
 
 ![ActMirror reconstructs a hand carrying a can on a spatula from monocular video. A simulated Panda uses the recovered motion.](docs/overview.png)
@@ -26,7 +25,22 @@ The spatula and can above move together, which helps the agent track them throug
 
 We use recovered object paths to [coordinate two arms and train policies across layouts](https://bear-ty.github.io/ActMirror_page/#robots). In one video a person lifts a tumbler by the rim. In another, the tumbler serves as a pen holder. We combine the lift trajectory from the first with the shape from the second to [train a Panda arm to lift it by the sides](https://bear-ty.github.io/ActMirror_page/#tumbler-lift).
 
-[Quick start](#read-an-episode) · [Your first video](START_HERE.md) · [Installation](docs/setup.md) · [Episode API](.agents/skills/ego3r-reconstruct/references/episode.md) · [Resources](THIRD_PARTY_NOTICES.md)
+[Full setup](#reconstruction-setup) · [CPU example](#read-an-episode) · [Your first video](START_HERE.md) · [Installation](docs/setup.md) · [Episode API](.agents/skills/ego3r-reconstruct/references/episode.md) · [Resources](THIRD_PARTY_NOTICES.md)
+
+## Reconstruction setup
+
+Use Python 3.12 or 3.11, Git, Blender and an NVIDIA driver compatible with CUDA 12.8. Once you have the [private model files](docs/setup.md#hand-expert), run one command from the repository root. Replace both example paths.
+
+```sh
+python tools/setup_reconstruction.py --assets "/path/to/assets" --blender "/path/to/blender"
+```
+
+This creates an isolated environment, installs ActMirror, video and fitting tools, PyTorch and FAH-L's code, checks the model files and tests the included scene in Blender. The installer prints the activation command to use in each new shell.
+
+- **First setup without weights?** Add `--defer-assets` to the command above. Activate the environment and [obtain FAH-L, SAM 3D Body and MANO](docs/setup.md#hand-expert) through your own accounts.
+- **Already have the files?** The private folder should contain `fah-weights/`, `sam3d/` and `mano/`. Blender on PATH needs no `--blender` flag.
+- **Original MANO v1.2 files?** Add `--mano-models "/path/to/mano_v1_2/models"` to convert trusted originals into a new `mano/` folder. Keep the originals separate.
+- **Other platforms or CUDA versions?** See [installation options](docs/setup.md#installer). To inspect an Episode on a CPU, use the small example below.
 
 ## Read an Episode
 
@@ -54,9 +68,8 @@ if wrist["valid"][i]:
 
 ## Reconstruct your video
 
-1. [Install Blender and set up the tools](docs/setup.md). Run `python -m ego3r.studio doctor` from this checkout.
-2. For the paper configuration, obtain [FAH-L](https://huggingface.co/noahcao/FAH), [SAM 3D Body support files](https://huggingface.co/facebook/sam-3d-body-dinov3) and [MANO](https://mano.is.tue.mpg.de/) under your own access. Follow the [hand expert setup](docs/setup.md#hand-expert). We distribute no pretrained weights or MANO files.
-3. Open a fresh multimodal coding session in the repository. Paste the [starter prompt](START_HERE.md) with a video path and a new output directory. The agent uses the [Skill](.agents/skills/ego3r-reconstruct/SKILL.md) to inspect the recording, build and test the scene, and revise its code.
+1. Activate the reconstruction environment and run `python -m ego3r.studio doctor`. Verify Blender, FAH-L, SAM 3D Body and MANO.
+2. Open a fresh multimodal coding session in the repository. Paste the [starter prompt](START_HERE.md) with a video path and a new output directory. The agent uses the [Skill](.agents/skills/ego3r-reconstruct/SKILL.md) to inspect the recording, build and test the scene, and revise its code.
 
 Use an egocentric or external view. Supply calibration or a known dimension if available. By default the agent preserves credible hand poses as it fits the scene. It can use the shape of a grasped object to correct an uncertain wrist depth. See [how this was evaluated](docs/research.md).
 
@@ -77,8 +90,8 @@ For simulation, check the scene scale and contacts, then choose a grasp for your
 - [x] Editable scenes, synchronized hand and object motion, and review tools
 - [x] Episode reader, synthetic example and automated tests
 - [x] MuJoCo demonstrations of dual-arm coordination, policy learning and cross-video reuse
-- [ ] Extend reconstruction to full-body human motion
-- [ ] Let the agent retarget motion directly to robot embodiments
+- [ ] Add full-body motion recovery
+- [ ] Add retargeting to robotic hands
 
 ## Acknowledgments
 
@@ -88,20 +101,6 @@ We thank the teams behind [FAH](https://github.com/noahcao/FAH), [Ultralytics YO
 
 ActMirror's original code, documentation and synthetic example are available under [CC BY-NC 4.0](LICENSE). Give credit, link the license and indicate changes. Use is noncommercial. Third-party materials keep their own terms.
 
-## Citation
-
-[Download BibTeX](CITATION.bib)
-
-```bibtex
-@misc{xiong2026actmirror,
-  title  = {{ActMirror}: Agentic Real2Sim Reconstruction from Monocular Manipulation Videos},
-  author = {Tianyu Xiong and Yi Lu and Qiu Shen and Xun Cao},
-  year   = {2026},
-  url    = {https://bear-ty.github.io/ActMirror_page/},
-  note   = {Technical report, Nanjing University}
-}
-```
-
 ## Contact
 
-For research questions, contact Tianyu Xiong at [tianyuxiong@smail.nju.edu.cn](mailto:tianyuxiong@smail.nju.edu.cn). For bugs and setup questions, please [open an issue](https://github.com/bear-ty/ActMirror/issues).
+For project and implementation questions, contact Tianyu Xiong at [tianyuxiong@smail.nju.edu.cn](mailto:tianyuxiong@smail.nju.edu.cn). For bugs and setup questions, please [open an issue](https://github.com/bear-ty/ActMirror/issues).

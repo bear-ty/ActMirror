@@ -1,6 +1,6 @@
 # Start a reconstruction
 
-Keep the full checkout, including `.agents`. Use a fresh multimodal coding session in its root with access to your video, a writable output parent, a working Python environment and Blender. Configure only the [experts you intend to use](docs/setup.md). In the shell the agent will use, run `python -m ego3r.studio doctor`. Check that the interpreter and package point to this installation.
+Follow the [reconstruction setup](README.md#reconstruction-setup) and activate the environment in the shell your agent will use. Keep the full checkout, including `.agents`. Use a fresh multimodal coding session in its root with access to your video, a writable output parent, a working Python environment and Blender. Configure only the [experts you intend to use](docs/setup.md). In the shell the agent will use, run `python -m ego3r.studio doctor`. Check that the interpreter and package point to this installation.
 
 ## Paste into your agent
 

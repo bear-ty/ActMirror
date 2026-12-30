@@ -12,7 +12,7 @@ class BridgeTest(unittest.TestCase):
     def setUp(self):
         self.t=np.cumsum([0,.02,.03,.02,.04,.05,.02,.06,.03])
         self.x=np.stack([self.t,self.t*0,self.t*0],1)
-        self.r=Rotation.from_euler('z',self.t*2).as_matrix()
+        self.r=Rotation.from_euler('z',(self.t*2).reshape(-1,1)).as_matrix()
     def test_preserves_outside_and_waypoints(self):
         x=self.x.copy();r=self.r.copy()
         x[2:7]=np.nan;r[2:7]=np.nan
